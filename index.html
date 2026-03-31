@@ -15,6 +15,12 @@
       --bg: #F3F4F6;
       --card: #FFFFFF;
       --radius: 14px;
+      --green: #16A34A;
+      --green-light: #DCFCE7;
+      --green-border: #86EFAC;
+      --red: #B91C1C;
+      --red-light: #FEE2E2;
+      --red-border: #FECACA;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,218 +33,204 @@
       padding: 32px 16px 48px;
     }
 
-    .container {
-      max-width: 580px;
-      margin: 0 auto;
-    }
+    .container { max-width: 620px; margin: 0 auto; }
 
-    header {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
+    header { text-align: center; margin-bottom: 32px; }
     header h1 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      font-size: 1.8rem; font-weight: 800; color: var(--primary);
+      letter-spacing: -0.02em; margin-bottom: 8px;
     }
+    header p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; }
 
-    header p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
+    /* ── Cards ── */
     .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      padding: 24px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      background: var(--card); border-radius: var(--radius);
+      border: 1px solid var(--border); padding: 24px;
+      margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
     }
 
     .step-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--primary);
-      background: var(--primary-light);
-      padding: 3px 10px;
-      border-radius: 20px;
-      margin-bottom: 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--primary); background: var(--primary-light);
+      padding: 3px 10px; border-radius: 20px; margin-bottom: 12px;
     }
 
-    label {
-      display: block;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
+    label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
 
     select, input[type="number"] {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: white;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 9px;
+      font-size: 0.95rem; color: var(--text); background: white;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
     }
-
     select {
-      appearance: none;
-      -webkit-appearance: none;
+      appearance: none; -webkit-appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      padding-right: 38px;
-      cursor: pointer;
+      background-repeat: no-repeat; background-position: right 14px center;
+      padding-right: 38px; cursor: pointer;
     }
-
     select:focus, input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
     }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .input-hint { font-size: 0.78rem; color: var(--text-secondary); margin-top: 7px; }
 
-    .input-hint {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 7px;
-    }
-
-    /* ── Result card ── */
+    /* ── Result card (Part 1) ── */
     .result-card {
       background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
-      border-radius: var(--radius);
-      padding: 28px;
-      margin-bottom: 14px;
-      display: none;
-      color: white;
+      border-radius: var(--radius); padding: 28px; margin-bottom: 14px;
+      display: none; color: white;
     }
-
     .result-card.visible { display: block; }
-
     .result-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.8;
-      margin-bottom: 12px;
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; opacity: 0.8; margin-bottom: 12px;
     }
-
-    .result-hero {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .result-number {
-      font-size: 5rem;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-
-    .result-unit {
-      font-size: 1.1rem;
-      font-weight: 500;
-      opacity: 0.85;
-      padding-bottom: 6px;
-    }
-
+    .result-hero { display: flex; align-items: baseline; gap: 10px; margin-bottom: 24px; }
+    .result-number { font-size: 5rem; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+    .result-unit { font-size: 1.1rem; font-weight: 500; opacity: 0.85; padding-bottom: 6px; }
     .result-breakdown {
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(4px);
-      border-radius: 10px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(4px);
+      border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;
     }
-
-    .breakdown-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.875rem;
-    }
-
+    .breakdown-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; }
     .breakdown-label { opacity: 0.8; }
     .breakdown-value { font-weight: 700; }
-
-    .breakdown-divider {
-      height: 1px;
-      background: rgba(255,255,255,0.25);
-      margin: 2px 0;
-    }
-
+    .breakdown-divider { height: 1px; background: rgba(255,255,255,0.25); margin: 2px 0; }
     .formula-line {
-      font-size: 0.78rem;
-      opacity: 0.7;
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      margin-top: 4px;
-      text-align: right;
+      font-size: 0.78rem; opacity: 0.7;
+      font-family: 'SF Mono', 'Fira Code', monospace; margin-top: 4px; text-align: right;
     }
-
     .weekly-note {
-      margin-top: 18px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 10px;
-      padding: 13px 16px;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      opacity: 0.95;
+      margin-top: 18px; background: rgba(255,255,255,0.15);
+      border-radius: 10px; padding: 13px 16px; font-size: 0.84rem; line-height: 1.5; opacity: 0.95;
     }
 
-    .weekly-note strong { font-weight: 700; }
+    /* ── Section divider ── */
+    .section-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 28px 0 18px; color: var(--text-secondary);
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .section-divider::before, .section-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
 
-    /* ── Disclaimer ── */
+    /* ── Calendar card (Part 2) ── */
+    .cal-card { display: none; }
+    .cal-card.visible { display: block; }
+
+    .cal-card-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    }
+    .cal-card-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .cal-clear-btn {
+      font-size: 0.78rem; color: var(--text-secondary); cursor: pointer;
+      text-decoration: underline; background: none; border: none; padding: 0;
+    }
+    .cal-clear-btn:hover { color: var(--primary); }
+
+    /* Legend */
+    .cal-legend {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-secondary); }
+    .legend-dot {
+      width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0;
+    }
+    .legend-dot.ld-office  { background: var(--primary); }
+    .legend-dot.ld-holiday { background: #FFF7ED; border: 1px solid #FED7AA; }
+    .legend-dot.ld-weekend { background: #F3F4F6; border: 1px solid var(--border); }
+    .legend-dot.ld-working { background: white; border: 1px solid var(--border); }
+
+    /* Day headers */
+    .cal-day-headers {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 4px; margin-bottom: 4px;
+    }
+    .cal-day-hdr {
+      text-align: center; font-size: 0.72rem; font-weight: 700;
+      color: var(--text-secondary); padding: 4px 0;
+    }
+    .cal-day-hdr.weekend-hdr { color: #D1D5DB; }
+
+    /* Calendar grid */
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+      position: relative; cursor: default; min-height: 36px;
+      user-select: none;
+    }
+    .cal-cell.empty { background: transparent; }
+    .cal-cell.working {
+      background: white; border: 1px solid var(--border);
+      cursor: pointer; color: var(--text); transition: background 0.1s, border-color 0.1s;
+    }
+    .cal-cell.working:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+    .cal-cell.in-office {
+      background: var(--primary); color: white;
+      border: 1px solid var(--primary); cursor: pointer;
+    }
+    .cal-cell.in-office:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .cal-cell.weekend { background: #F9FAFB; color: #D1D5DB; border: 1px solid #F3F4F6; }
+    .cal-cell.holiday { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+    .cal-cell.today-ring { outline: 2.5px solid var(--primary); outline-offset: 1px; }
+
+    .cal-day-num { font-size: 0.875rem; line-height: 1; }
+
+    .holiday-pip {
+      position: absolute; bottom: 3px;
+      width: 4px; height: 4px; border-radius: 50%; background: #F97316;
+    }
+    .office-check {
+      position: absolute; top: 2px; right: 4px;
+      font-size: 0.6rem; opacity: 0.7;
+    }
+
+    /* Compliance section */
+    .compliance-section { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); display: none; }
+    .compliance-section.visible { display: block; }
+
+    .comp-counter {
+      display: flex; align-items: baseline; gap: 5px; margin-bottom: 14px;
+    }
+    .comp-num-val { font-size: 2.2rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .comp-slash { font-size: 1.4rem; color: var(--text-secondary); }
+    .comp-denom-val { font-size: 1.6rem; font-weight: 700; color: var(--text-secondary); }
+    .comp-label-text { font-size: 0.85rem; color: var(--text-secondary); padding-bottom: 2px; }
+
+    .progress-track {
+      height: 8px; background: var(--border);
+      border-radius: 4px; overflow: hidden; margin-bottom: 12px;
+    }
+    .progress-fill { height: 100%; border-radius: 4px; transition: width 0.3s ease, background 0.3s ease; width: 0%; }
+
+    .status-badge {
+      padding: 12px 16px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 600; text-align: center;
+    }
+    .status-compliant   { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+    .status-noncompliant { background: var(--red-light); color: var(--red); border: 1px solid var(--red-border); }
+
+    /* Disclaimer */
     .disclaimer {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      text-align: center;
-      line-height: 1.6;
-      padding: 0 8px;
+      font-size: 0.76rem; color: var(--text-secondary);
+      text-align: center; line-height: 1.6; padding: 0 8px; margin-top: 8px;
     }
 
-    .disclaimer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    /* ── Empty state ── */
-    .empty-state {
-      text-align: center;
-      padding: 28px 0 8px;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    .empty-state.visible { display: block; }
-
+    /* Responsive */
     @media (max-width: 480px) {
       .two-col { grid-template-columns: 1fr; gap: 14px; }
       .result-number { font-size: 4rem; }
       header h1 { font-size: 1.5rem; }
+      .cal-cell { font-size: 0.8rem; min-height: 32px; }
     }
   </style>
 </head>
@@ -247,33 +239,38 @@
 
   <header>
     <h1>RTO Compliance Calculator</h1>
-    <p>Find out how many office days you need this month<br>based on your company's return-to-office policy.</p>
+    <p>Find your monthly office mandate, then track your days on the calendar below.</p>
   </header>
+
+  <!-- ══════════════════════════════════════════
+       PART 1 — Calculate Your Mandate
+  ══════════════════════════════════════════ -->
 
   <!-- Steps 1 & 2 -->
   <div class="card">
     <div class="two-col">
       <div>
         <div class="step-badge">Step 1</div>
-        <label for="country">Working Country</label>
-        <select id="country" onchange="calculate()">
+        <label for="country">Working Country / City</label>
+        <select id="country" onchange="onLocationChange()">
           <option value="">— Select —</option>
-          <option value="AU">&#127462;&#127482; Australia</option>
-          <option value="CA">&#127464;&#127462; Canada</option>
-          <option value="CZ">&#127464;&#127487; Czech Republic</option>
-          <option value="FR">&#127467;&#127479; France</option>
-          <option value="DE">&#127465;&#127466; Germany</option>
-          <option value="IN">&#127470;&#127475; India</option>
-          <option value="PL">&#127477;&#127473; Poland</option>
-          <option value="ES">&#127466;&#127480; Spain</option>
-          <option value="UAE">&#127462;&#127466; UAE</option>
-          <option value="US">&#127482;&#127480; United States</option>
+          <option value="AU">🇦🇺 Australia</option>
+          <option value="CA">🇨🇦 Canada</option>
+          <option value="CZ">🇨🇿 Czech Republic</option>
+          <option value="FR">🇫🇷 France</option>
+          <option value="DE">🇩🇪 Germany</option>
+          <option value="IN">🇮🇳 India</option>
+          <option value="PL">🇵🇱 Poland</option>
+          <option value="ES-MAD">🇪🇸 Spain — Madrid</option>
+          <option value="ES-VAL">🇪🇸 Spain — Valencia</option>
+          <option value="UAE">🇦🇪 UAE</option>
+          <option value="US">🇺🇸 United States (Chicago)</option>
         </select>
       </div>
       <div>
         <div class="step-badge">Step 2</div>
         <label for="month">Month</label>
-        <select id="month" onchange="calculate()">
+        <select id="month" onchange="onLocationChange()">
           <!-- populated by JS -->
         </select>
       </div>
@@ -285,12 +282,7 @@
     <div class="step-badge">Step 3</div>
     <label for="timeoff">Approved Time Off (days)</label>
     <input type="number" id="timeoff" value="0" min="0" step="0.5" oninput="calculate()" />
-    <div class="input-hint">Enter full or half days &mdash; e.g. 0, 0.5, 1, 1.5, 2&hellip;</div>
-  </div>
-
-  <!-- Empty state -->
-  <div class="empty-state" id="empty-state">
-    Select a country and month above to see your result.
+    <div class="input-hint">Full or half days — e.g. 0, 0.5, 1, 1.5, 2&hellip;</div>
   </div>
 
   <!-- Result -->
@@ -302,12 +294,16 @@
     </div>
     <div class="result-breakdown">
       <div class="breakdown-row">
-        <span class="breakdown-label">Working days in month</span>
-        <span class="breakdown-value" id="res-working-days">—</span>
+        <span class="breakdown-label">Weekdays in month</span>
+        <span class="breakdown-value" id="res-weekdays">—</span>
       </div>
       <div class="breakdown-row">
         <span class="breakdown-label">Public holidays (weekdays)</span>
         <span class="breakdown-value" id="res-holidays">—</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Working days in month</span>
+        <span class="breakdown-value" id="res-working-days">—</span>
       </div>
       <div class="breakdown-row">
         <span class="breakdown-label">Approved time off</span>
@@ -318,32 +314,76 @@
         <span class="breakdown-label">Effective working days</span>
         <span class="breakdown-value" id="res-effective">—</span>
       </div>
-      <div class="breakdown-row">
-        <span class="breakdown-label">Office mandate</span>
-        <span class="breakdown-value" id="res-formula-result">—</span>
-      </div>
       <div class="formula-line" id="res-formula-text"></div>
     </div>
     <div class="weekly-note">
-      <strong>Weekly minimum:</strong> regardless of your monthly total, aim for at least
-      <strong>2 days/week</strong> in the office each week.
+      <strong>Weekly minimum:</strong> aim for at least <strong>2 days/week</strong> in the office, regardless of monthly total.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       PART 2 — Track Your Office Days
+  ══════════════════════════════════════════ -->
+
+  <div class="section-divider" id="part2-divider" style="display:none">
+    Part 2 — Track Your Office Days
+  </div>
+
+  <div class="card cal-card" id="cal-card">
+    <div class="cal-card-header">
+      <div class="cal-card-title" id="cal-title">March 2025</div>
+      <button class="cal-clear-btn" onclick="clearOfficeDays()">Clear all</button>
+    </div>
+
+    <!-- Legend -->
+    <div class="cal-legend">
+      <div class="legend-item"><div class="legend-dot ld-office"></div><span>In office</span></div>
+      <div class="legend-item"><div class="legend-dot ld-holiday"></div><span>Public holiday</span></div>
+      <div class="legend-item"><div class="legend-dot ld-weekend"></div><span>Weekend</span></div>
+      <div class="legend-item"><div class="legend-dot ld-working"></div><span>Working day</span></div>
+    </div>
+
+    <!-- Day headers -->
+    <div class="cal-day-headers">
+      <div class="cal-day-hdr">Mo</div>
+      <div class="cal-day-hdr">Tu</div>
+      <div class="cal-day-hdr">We</div>
+      <div class="cal-day-hdr">Th</div>
+      <div class="cal-day-hdr">Fr</div>
+      <div class="cal-day-hdr weekend-hdr">Sa</div>
+      <div class="cal-day-hdr weekend-hdr">Su</div>
+    </div>
+
+    <!-- Calendar grid (populated by JS) -->
+    <div class="cal-grid" id="cal-grid"></div>
+
+    <!-- Compliance status -->
+    <div class="compliance-section" id="compliance-section">
+      <div class="comp-counter">
+        <span class="comp-num-val" id="comp-num">0</span>
+        <span class="comp-slash">/</span>
+        <span class="comp-denom-val" id="comp-denom">0</span>
+        <span class="comp-label-text">days in office this month</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="status-badge" id="status-badge"></div>
     </div>
   </div>
 
   <div class="disclaimer">
-    Holiday data covers national/federal public holidays only and may not reflect<br>
-    state, regional, or lunar-calendar variations (especially for India and UAE).<br>
-    Always verify with your local HR team for final compliance guidance.
+    Holiday data covers national &amp; regional public holidays. State/local variations may apply.<br>
+    Islamic calendar holidays (UAE, IN) are approximate — confirm with your local HR team.
   </div>
 
 </div>
 
 <script>
-// ─── Public holiday data ────────────────────────────────────────────────────
-// All dates are national/federal working-day public holidays.
-// Islamic calendar dates (UAE, IN) are approximate.
+// ─── Holiday data (2024–2026) ────────────────────────────────────────────────
 const HOLIDAYS = {
   US: {
+    // US Federal holidays — used for Chicago office
     2024: ['2024-01-01','2024-01-15','2024-02-19','2024-05-27','2024-06-19',
            '2024-07-04','2024-09-02','2024-10-14','2024-11-11','2024-11-28','2024-12-25'],
     2025: ['2025-01-01','2025-01-20','2025-02-17','2025-05-26','2025-06-19',
@@ -362,20 +402,28 @@ const HOLIDAYS = {
            '2026-07-05','2026-07-06','2026-09-28','2026-10-28','2026-11-17',
            '2026-12-24','2026-12-25','2026-12-26']
   },
-  ES: {
-    // Spain: New Year, Epiphany, Holy Thursday, Good Friday, Labour Day,
-    // Assumption, National Day, All Saints, Constitution, Immaculate Conception, Christmas
-    2024: ['2024-01-01','2024-01-06','2024-03-28','2024-03-29','2024-05-01',
-           '2024-08-15','2024-10-12','2024-11-01','2024-12-06','2024-12-08','2024-12-25'],
-    2025: ['2025-01-01','2025-01-06','2025-04-17','2025-04-18','2025-05-01',
-           '2025-08-15','2025-10-12','2025-11-01','2025-12-06','2025-12-08','2025-12-25'],
-    2026: ['2026-01-01','2026-01-06','2026-04-02','2026-04-03','2026-05-01',
-           '2026-08-15','2026-10-12','2026-11-01','2026-12-06','2026-12-08','2026-12-25']
+  // Spain — Madrid: national + Comunidad de Madrid (May 2) + La Almudena (Nov 9)
+  'ES-MAD': {
+    2024: ['2024-01-01','2024-01-06','2024-03-28','2024-03-29','2024-05-01','2024-05-02',
+           '2024-08-15','2024-10-12','2024-11-01','2024-11-09','2024-12-06','2024-12-08','2024-12-25'],
+    2025: ['2025-01-01','2025-01-06','2025-04-17','2025-04-18','2025-05-01','2025-05-02',
+           '2025-08-15','2025-10-12','2025-11-01','2025-11-10','2025-12-06','2025-12-08','2025-12-25'],
+    // Nov 9 2025 = Sunday → observed Mon Nov 10
+    2026: ['2026-01-01','2026-01-06','2026-04-02','2026-04-03','2026-05-01','2026-05-02',
+           '2026-08-15','2026-10-12','2026-11-01','2026-11-09','2026-12-06','2026-12-08','2026-12-25']
+  },
+  // Spain — Valencia: national + Día Comunitat Valenciana (Oct 9) + San José (Mar 19)
+  'ES-VAL': {
+    2024: ['2024-01-01','2024-01-06','2024-03-19','2024-03-28','2024-03-29','2024-05-01',
+           '2024-08-15','2024-10-09','2024-10-12','2024-11-01','2024-12-06','2024-12-08','2024-12-25'],
+    2025: ['2025-01-01','2025-01-06','2025-03-19','2025-04-17','2025-04-18','2025-05-01',
+           '2025-08-15','2025-10-09','2025-10-12','2025-11-01','2025-12-06','2025-12-08','2025-12-25'],
+    2026: ['2026-01-01','2026-01-06','2026-03-19','2026-04-02','2026-04-03','2026-05-01',
+           '2026-08-15','2026-10-09','2026-10-12','2026-11-01','2026-12-06','2026-12-08','2026-12-25']
   },
   DE: {
-    // Germany: federal holidays only
-    // New Year, Good Friday, Easter Monday, Labour Day, Ascension,
-    // Whit Monday, German Unity Day, Christmas (x2)
+    // Federal holidays only (Good Friday, Easter Mon, Labour Day, Ascension,
+    // Whit Mon, German Unity Day, Christmas x2)
     2024: ['2024-01-01','2024-03-29','2024-04-01','2024-05-01',
            '2024-05-09','2024-05-20','2024-10-03','2024-12-25','2024-12-26'],
     2025: ['2025-01-01','2025-04-18','2025-04-21','2025-05-01',
@@ -384,9 +432,8 @@ const HOLIDAYS = {
            '2026-05-14','2026-05-25','2026-10-03','2026-12-25','2026-12-26']
   },
   PL: {
-    // Poland: New Year, Epiphany, Easter, Easter Monday, Labour Day,
-    // Constitution Day, Pentecost, Corpus Christi, Assumption,
-    // All Saints, Independence Day, Christmas (x2)
+    // New Year, Epiphany, Easter, Easter Mon, Labour, Constitution, Pentecost,
+    // Corpus Christi, Assumption, All Saints, Independence, Christmas x2
     2024: ['2024-01-01','2024-01-06','2024-03-31','2024-04-01','2024-05-01',
            '2024-05-03','2024-05-19','2024-05-30','2024-08-15',
            '2024-11-01','2024-11-11','2024-12-25','2024-12-26'],
@@ -398,9 +445,8 @@ const HOLIDAYS = {
            '2026-11-01','2026-11-11','2026-12-25','2026-12-26']
   },
   FR: {
-    // France: New Year, Easter Monday, Labour Day, Victory in Europe,
-    // Ascension, Whit Monday, Bastille Day, Assumption,
-    // All Saints, Armistice, Christmas
+    // New Year, Easter Mon, Labour, Victory, Ascension, Whit Mon,
+    // Bastille Day, Assumption, All Saints, Armistice, Christmas
     2024: ['2024-01-01','2024-04-01','2024-05-01','2024-05-08',
            '2024-05-09','2024-05-20','2024-07-14','2024-08-15',
            '2024-11-01','2024-11-11','2024-12-25'],
@@ -412,34 +458,28 @@ const HOLIDAYS = {
            '2026-11-01','2026-11-11','2026-12-25']
   },
   AU: {
-    // Australia: national public holidays (excludes state-only days)
-    // New Year, Australia Day, Good Friday, Easter Monday, ANZAC Day,
-    // King's Birthday (2nd Mon June - most states), Christmas, Boxing Day
+    // New Year, Australia Day, Good Friday, Easter Mon, ANZAC Day,
+    // King's Birthday (2nd Mon June — most states), Christmas, Boxing Day
     2024: ['2024-01-01','2024-01-26','2024-03-29','2024-04-01',
            '2024-04-25','2024-06-10','2024-12-25','2024-12-26'],
     2025: ['2025-01-01','2025-01-27','2025-04-18','2025-04-21',
            '2025-04-25','2025-06-09','2025-12-25','2025-12-26'],
+    // Jan 27 2025 = Australia Day observed (Jan 26 = Sunday)
     2026: ['2026-01-01','2026-01-26','2026-04-03','2026-04-06',
            '2026-04-27','2026-06-08','2026-12-25','2026-12-26']
-    // Note: AU Jan 27 2025 = Australia Day observed (Jan 26 = Sunday)
-    // Note: AU Apr 27 2026 = ANZAC Day observed (Apr 25 = Saturday)
-    // Note: King's Birthday varies by state; QLD = last Mon Oct, VIC = 2nd Mon Nov, WA = 4th Mon Sep
+    // Apr 27 2026 = ANZAC Day observed (Apr 25 = Saturday)
   },
   IN: {
-    // India: 3 national holidays + widely observed national days
-    // Republic Day, Ambedkar Jayanti, Good Friday,
-    // Independence Day, Gandhi Jayanti, Christmas
-    2024: ['2024-01-26','2024-04-14','2024-03-29','2024-08-15','2024-10-02','2024-12-25'],
+    // Republic Day, Ambedkar Jayanti, Good Friday, Independence Day,
+    // Gandhi Jayanti, Christmas. Many state/lunar holidays not listed.
+    2024: ['2024-01-26','2024-03-29','2024-04-14','2024-08-15','2024-10-02','2024-12-25'],
     2025: ['2025-01-26','2025-04-14','2025-04-18','2025-08-15','2025-10-02','2025-12-25'],
     2026: ['2026-01-26','2026-04-03','2026-04-14','2026-08-15','2026-10-02','2026-12-25']
-    // Note: India has many additional regional, state-level, and lunar-calendar
-    // holidays not listed here. Results for India are indicative only.
   },
   CA: {
-    // Canada: federal statutory holidays
-    // New Year, Family Day (most provinces, 3rd Mon Feb), Good Friday,
-    // Victoria Day (last Mon before May 25), Canada Day, Civic Holiday (1st Mon Aug, optional),
-    // Labour Day, National Day for Truth & Reconciliation (Sep 30),
+    // New Year, Family Day (3rd Mon Feb), Good Friday, Victoria Day,
+    // Canada Day, Civic Holiday (1st Mon Aug), Labour Day,
+    // National Day for Truth & Reconciliation (Sep 30),
     // Thanksgiving (2nd Mon Oct), Remembrance Day, Christmas, Boxing Day
     2024: ['2024-01-01','2024-02-19','2024-03-29','2024-05-20','2024-07-01',
            '2024-08-05','2024-09-02','2024-09-30','2024-10-14','2024-11-11',
@@ -452,137 +492,267 @@ const HOLIDAYS = {
            '2026-12-25','2026-12-26']
   },
   UAE: {
-    // UAE: Mon-Fri work week (since Jan 2022)
     // New Year, Eid Al Fitr (3 days), Eid Al Adha (3 days),
     // Islamic New Year, Prophet's Birthday, Commemoration Day (Nov 30),
-    // National Day (Dec 2-3)
-    // Islamic dates are APPROXIMATE — subject to moon sighting.
+    // National Day (Dec 2–3). Islamic dates are APPROXIMATE.
     2024: ['2024-01-01',
-           '2024-04-09','2024-04-10','2024-04-11',          // Eid Al Fitr
-           '2024-06-16','2024-06-17','2024-06-18',          // Eid Al Adha
-           '2024-07-08',                                     // Islamic New Year
-           '2024-09-15',                                     // Prophet's Birthday
-           '2024-11-15',                                     // Commemoration Day (approx)
-           '2024-12-02','2024-12-03'],                       // National Day
+           '2024-04-09','2024-04-10','2024-04-11',
+           '2024-06-16','2024-06-17','2024-06-18',
+           '2024-07-08','2024-09-15','2024-11-15',
+           '2024-12-02','2024-12-03'],
     2025: ['2025-01-01',
-           '2025-03-30','2025-03-31','2025-04-01',          // Eid Al Fitr
-           '2025-06-06','2025-06-07','2025-06-08',          // Eid Al Adha
-           '2025-06-26',                                     // Islamic New Year
-           '2025-09-04',                                     // Prophet's Birthday
-           '2025-11-30',                                     // Commemoration Day
-           '2025-12-02','2025-12-03'],                       // National Day
+           '2025-03-30','2025-03-31','2025-04-01',
+           '2025-06-06','2025-06-07','2025-06-08',
+           '2025-06-26','2025-09-04','2025-11-30',
+           '2025-12-02','2025-12-03'],
     2026: ['2026-01-01',
-           '2026-03-19','2026-03-20','2026-03-21',          // Eid Al Fitr
-           '2026-05-26','2026-05-27','2026-05-28',          // Eid Al Adha
-           '2026-06-16',                                     // Islamic New Year
-           '2026-08-25',                                     // Prophet's Birthday
-           '2026-11-19',                                     // Commemoration Day (approx)
-           '2026-12-02','2026-12-03']                        // National Day
+           '2026-03-19','2026-03-20','2026-03-21',
+           '2026-05-26','2026-05-27','2026-05-28',
+           '2026-06-16','2026-08-25','2026-11-19',
+           '2026-12-02','2026-12-03']
   }
 };
 
-// ─── Month names ────────────────────────────────────────────────────────────
-const MONTH_NAMES = [
-  'January','February','March','April','May','June',
-  'July','August','September','October','November','December'
-];
+const MONTH_NAMES = ['January','February','March','April','May','June',
+                     'July','August','September','October','November','December'];
 
-// ─── Populate month selector ────────────────────────────────────────────────
+// ─── State ───────────────────────────────────────────────────────────────────
+let officedays    = new Set();   // ISO date strings of marked in-office days
+let currentMandate = 0;
+
+// ─── Populate month selector ──────────────────────────────────────────────────
 function populateMonths() {
   const sel = document.getElementById('month');
   const now = new Date();
-  const currentYear = now.getFullYear();
-  const currentMonth = now.getMonth(); // 0-indexed
-
   [2024, 2025, 2026].forEach(year => {
     MONTH_NAMES.forEach((name, idx) => {
       const opt = document.createElement('option');
       opt.value = `${year}-${idx}`;
       opt.textContent = `${name} ${year}`;
-      if (year === currentYear && idx === currentMonth) {
-        opt.selected = true;
-      }
+      if (year === now.getFullYear() && idx === now.getMonth()) opt.selected = true;
       sel.appendChild(opt);
     });
   });
 }
 
-// ─── Count weekdays in a given month ───────────────────────────────────────
+// ─── Helpers ──────────────────────────────────────────────────────────────────
 function countWeekdays(year, month) {
   const days = new Date(year, month + 1, 0).getDate();
-  let count = 0;
+  let n = 0;
   for (let d = 1; d <= days; d++) {
     const dow = new Date(year, month, d).getDay();
-    if (dow !== 0 && dow !== 6) count++;
+    if (dow !== 0 && dow !== 6) n++;
   }
-  return count;
+  return n;
 }
 
-// ─── Count holidays that fall on weekdays in a given month ─────────────────
-function countHolidaysInMonth(country, year, month) {
+function getHolidaySet(country, year, month) {
   const list = (HOLIDAYS[country] && HOLIDAYS[country][year]) || [];
   const prefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
-  return list.filter(h => {
-    if (!h.startsWith(prefix)) return false;
+  return new Set(list.filter(h => h.startsWith(prefix)));
+}
+
+function countWeekdayHolidays(country, year, month) {
+  const set = getHolidaySet(country, year, month);
+  let n = 0;
+  set.forEach(h => {
     const dow = new Date(h + 'T00:00:00').getDay();
-    return dow !== 0 && dow !== 6;
-  }).length;
+    if (dow !== 0 && dow !== 6) n++;
+  });
+  return n;
 }
 
-// ─── Format a number: show .5 but not .0 ───────────────────────────────────
-function fmt(n) {
-  return n % 1 === 0 ? String(n) : n.toFixed(1);
+function fmt(n) { return n % 1 === 0 ? String(n) : n.toFixed(1); }
+
+function toDateStr(year, month, day) {
+  return `${year}-${String(month + 1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
 }
 
-// ─── Main calculation ───────────────────────────────────────────────────────
+// ─── Called when country or month changes (resets calendar) ──────────────────
+function onLocationChange() {
+  officedays.clear();
+  calculate();
+  renderCalendar();
+}
+
+// ─── Part 1: calculate mandate ────────────────────────────────────────────────
 function calculate() {
-  const country = document.getElementById('country').value;
+  const country  = document.getElementById('country').value;
   const monthVal = document.getElementById('month').value;
-  const timeOff = Math.max(0, parseFloat(document.getElementById('timeoff').value) || 0);
-
+  const timeOff  = Math.max(0, parseFloat(document.getElementById('timeoff').value) || 0);
   const resultCard = document.getElementById('result');
-  const emptyState = document.getElementById('empty-state');
 
   if (!country || !monthVal) {
     resultCard.classList.remove('visible');
-    emptyState.classList.add('visible');
+    document.getElementById('part2-divider').style.display = 'none';
+    document.getElementById('cal-card').classList.remove('visible');
+    currentMandate = 0;
     return;
   }
 
-  emptyState.classList.remove('visible');
-
   const [year, month] = monthVal.split('-').map(Number);
-
   const weekdays  = countWeekdays(year, month);
-  const holidays  = countHolidaysInMonth(country, year, month);
+  const holidays  = countWeekdayHolidays(country, year, month);
   const workDays  = weekdays - holidays;
   const effective = Math.max(0, workDays - timeOff);
+  const raw       = (effective / 5) * 3;
+  const rawClean  = Math.round(raw * 10000) / 10000;
+  const mandate   = Math.min(12, Math.ceil(rawClean));
 
-  // Formula: (effective / 5) × 3, capped at 12
-  const raw = (effective / 5) * 3;
-  // Round to 4 decimal places to avoid floating-point noise, then ceiling
-  const rawClean = Math.round(raw * 10000) / 10000;
-  const mandate  = Math.min(12, Math.ceil(rawClean));
+  currentMandate = mandate;
 
-  // Fill in breakdown
-  document.getElementById('res-working-days').textContent  = workDays;
+  document.getElementById('res-weekdays').textContent      = weekdays;
   document.getElementById('res-holidays').textContent      = holidays;
+  document.getElementById('res-working-days').textContent  = workDays;
   document.getElementById('res-timeoff').textContent       = fmt(timeOff) + (timeOff === 1 ? ' day' : ' days');
   document.getElementById('res-effective').textContent     = fmt(effective) + ' days';
   document.getElementById('res-days').textContent          = mandate;
   document.getElementById('res-unit').textContent          = mandate === 1 ? 'day' : 'days';
 
-  let formulaResult = `${fmt(effective)} ÷ 5 × 3 = ${rawClean.toFixed(2)}`;
-  if (rawClean > 12) formulaResult += ' → capped at 12';
-  document.getElementById('res-formula-result').textContent = mandate;
-  document.getElementById('res-formula-text').textContent   = formulaResult;
+  let fText = `(${fmt(effective)} ÷ 5 × 3) = ${rawClean.toFixed(2)}`;
+  if (rawClean > 12) fText += ' → capped at 12';
+  document.getElementById('res-formula-text').textContent = fText;
 
   resultCard.classList.add('visible');
+  document.getElementById('part2-divider').style.display = '';
+
+  updateCompliance();
 }
 
-// ─── Init ───────────────────────────────────────────────────────────────────
+// ─── Part 2: render calendar ──────────────────────────────────────────────────
+function renderCalendar() {
+  const country  = document.getElementById('country').value;
+  const monthVal = document.getElementById('month').value;
+  const calCard  = document.getElementById('cal-card');
+
+  if (!country || !monthVal) { calCard.classList.remove('visible'); return; }
+
+  calCard.classList.add('visible');
+
+  const [year, month] = monthVal.split('-').map(Number);
+
+  // Update title
+  document.getElementById('cal-title').textContent = `${MONTH_NAMES[month]} ${year}`;
+
+  const holidaySet = getHolidaySet(country, year, month);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const firstDow    = new Date(year, month, 1).getDay();   // 0=Sun
+  const startOffset = (firstDow + 6) % 7;                  // 0=Mon offset
+
+  const today    = new Date();
+  const isToday  = (d) => today.getFullYear() === year && today.getMonth() === month && today.getDate() === d;
+
+  let html = '';
+
+  // Leading empty cells
+  for (let i = 0; i < startOffset; i++) html += '<div class="cal-cell empty"></div>';
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = toDateStr(year, month, d);
+    const dow     = new Date(year, month, d).getDay();
+    const isWknd  = dow === 0 || dow === 6;
+    const isHol   = holidaySet.has(dateStr) && !isWknd;
+    const isOff   = officedays.has(dateStr);
+
+    let cls = 'cal-cell';
+    if      (isWknd)       cls += ' weekend';
+    else if (isHol)        cls += ' holiday';
+    else if (isOff)        cls += ' in-office';
+    else                   cls += ' working';
+    if (isToday(d))        cls += ' today-ring';
+
+    const clickable = !isWknd && !isHol;
+    const onclick   = clickable ? `onclick="toggleDay('${dateStr}')"` : '';
+
+    html += `<div class="${cls}" data-date="${dateStr}" ${onclick}>
+      <span class="cal-day-num">${d}</span>
+      ${isHol ? '<span class="holiday-pip"></span>' : ''}
+      ${isOff ? '<span class="office-check">✓</span>' : ''}
+    </div>`;
+  }
+
+  document.getElementById('cal-grid').innerHTML = html;
+  updateCompliance();
+}
+
+// ─── Toggle an office day ─────────────────────────────────────────────────────
+function toggleDay(dateStr) {
+  if (officedays.has(dateStr)) {
+    officedays.delete(dateStr);
+  } else {
+    officedays.add(dateStr);
+  }
+
+  // Update just the clicked cell — no full re-render
+  const el = document.querySelector(`[data-date="${dateStr}"]`);
+  if (el) {
+    const isNow = officedays.has(dateStr);
+    el.classList.toggle('in-office', isNow);
+    el.classList.toggle('working', !isNow);
+    // Add / remove check mark
+    const existing = el.querySelector('.office-check');
+    if (isNow && !existing) {
+      const chk = document.createElement('span');
+      chk.className = 'office-check';
+      chk.textContent = '✓';
+      el.appendChild(chk);
+    } else if (!isNow && existing) {
+      existing.remove();
+    }
+  }
+
+  updateCompliance();
+}
+
+// ─── Clear all selected days ──────────────────────────────────────────────────
+function clearOfficeDays() {
+  officedays.clear();
+  // Remove in-office class from all cells
+  document.querySelectorAll('.cal-cell.in-office').forEach(el => {
+    el.classList.remove('in-office');
+    el.classList.add('working');
+    const chk = el.querySelector('.office-check');
+    if (chk) chk.remove();
+  });
+  updateCompliance();
+}
+
+// ─── Update compliance badge ──────────────────────────────────────────────────
+function updateCompliance() {
+  const section = document.getElementById('compliance-section');
+  const country = document.getElementById('country').value;
+  const monthVal = document.getElementById('month').value;
+
+  if (!country || !monthVal) { section.classList.remove('visible'); return; }
+  section.classList.add('visible');
+
+  const marked      = officedays.size;
+  const mandate     = currentMandate;
+  const isCompliant = mandate === 0 || marked >= mandate;
+  const pct         = mandate === 0 ? 100 : Math.min(100, (marked / mandate) * 100);
+
+  document.getElementById('comp-num').textContent   = marked;
+  document.getElementById('comp-denom').textContent = mandate;
+
+  const fill = document.getElementById('progress-fill');
+  fill.style.width      = pct + '%';
+  fill.style.background = isCompliant ? '#16A34A' : (pct >= 60 ? '#D97706' : '#DC2626');
+
+  const badge = document.getElementById('status-badge');
+  if (isCompliant) {
+    badge.textContent = '✓ You are RTO compliant this month!';
+    badge.className   = 'status-badge status-compliant';
+  } else {
+    const rem = mandate - marked;
+    badge.textContent = `${rem} more day${rem === 1 ? '' : 's'} needed to be RTO compliant`;
+    badge.className   = 'status-badge status-noncompliant';
+  }
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
 populateMonths();
 calculate();
+renderCalendar();
 </script>
 </body>
 </html>
