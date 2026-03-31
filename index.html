@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTO Compliance Calculator</title>
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-light: #EEF2FF;
+      --primary-dark: #3730A3;
+      --text: #111827;
+      --text-secondary: #6B7280;
+      --border: #E5E7EB;
+      --bg: #F3F4F6;
+      --card: #FFFFFF;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 48px;
+    }
+
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: white;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+      cursor: pointer;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .input-hint {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 7px;
+    }
+
+    /* ── Result card ── */
+    .result-card {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 14px;
+      display: none;
+      color: white;
+    }
+
+    .result-card.visible { display: block; }
+
+    .result-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+      margin-bottom: 12px;
+    }
+
+    .result-hero {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .result-number {
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .result-unit {
+      font-size: 1.1rem;
+      font-weight: 500;
+      opacity: 0.85;
+      padding-bottom: 6px;
+    }
+
+    .result-breakdown {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+
+    .breakdown-label { opacity: 0.8; }
+    .breakdown-value { font-weight: 700; }
+
+    .breakdown-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.25);
+      margin: 2px 0;
+    }
+
+    .formula-line {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .weekly-note {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      opacity: 0.95;
+    }
+
+    .weekly-note strong { font-weight: 700; }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.6;
+      padding: 0 8px;
+    }
+
+    .disclaimer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* ── Empty state ── */
+    .empty-state {
+      text-align: center;
+      padding: 28px 0 8px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .empty-state.visible { display: block; }
+
+    @media (max-width: 480px) {
+      .two-col { grid-template-columns: 1fr; gap: 14px; }
+      .result-number { font-size: 4rem; }
+      header h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>RTO Compliance Calculator</h1>
+    <p>Find out how many office days you need this month<br>based on your company's return-to-office policy.</p>
+  </header>
+
+  <!-- Steps 1 & 2 -->
+  <div class="card">
+    <div class="two-col">
+      <div>
+        <div class="step-badge">Step 1</div>
+        <label for="country">Working Country</label>
+        <select id="country" onchange="calculate()">
+          <option value="">— Select —</option>
+          <option value="AU">&#127462;&#127482; Australia</option>
+          <option value="CA">&#127464;&#127462; Canada</option>
+          <option value="CZ">&#127464;&#127487; Czech Republic</option>
+          <option value="FR">&#127467;&#127479; France</option>
+          <option value="DE">&#127465;&#127466; Germany</option>
+          <option value="IN">&#127470;&#127475; India</option>
+          <option value="PL">&#127477;&#127473; Poland</option>
+          <option value="ES">&#127466;&#127480; Spain</option>
+          <option value="UAE">&#127462;&#127466; UAE</option>
+          <option value="US">&#127482;&#127480; United States</option>
+        </select>
+      </div>
+      <div>
+        <div class="step-badge">Step 2</div>
+        <label for="month">Month</label>
+        <select id="month" onchange="calculate()">
+          <!-- populated by JS -->
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="card">
+    <div class="step-badge">Step 3</div>
+    <label for="timeoff">Approved Time Off (days)</label>
+    <input type="number" id="timeoff" value="0" min="0" step="0.5" oninput="calculate()" />
+    <div class="input-hint">Enter full or half days &mdash; e.g. 0, 0.5, 1, 1.5, 2&hellip;</div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" id="empty-state">
+    Select a country and month above to see your result.
+  </div>
+
+  <!-- Result -->
+  <div class="result-card" id="result">
+    <div class="result-title">Mandatory Office Days This Month</div>
+    <div class="result-hero">
+      <span class="result-number" id="res-days">0</span>
+      <span class="result-unit" id="res-unit">days</span>
+    </div>
+    <div class="result-breakdown">
+      <div class="breakdown-row">
+        <span class="breakdown-label">Working days in month</span>
+        <span class="breakdown-value" id="res-working-days">—</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Public holidays (weekdays)</span>
+        <span class="breakdown-value" id="res-holidays">—</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Approved time off</span>
+        <span class="breakdown-value" id="res-timeoff">—</span>
+      </div>
+      <div class="breakdown-divider"></div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Effective working days</span>
+        <span class="breakdown-value" id="res-effective">—</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="breakdown-label">Office mandate</span>
+        <span class="breakdown-value" id="res-formula-result">—</span>
+      </div>
+      <div class="formula-line" id="res-formula-text"></div>
+    </div>
+    <div class="weekly-note">
+      <strong>Weekly minimum:</strong> regardless of your monthly total, aim for at least
+      <strong>2 days/week</strong> in the office each week.
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    Holiday data covers national/federal public holidays only and may not reflect<br>
+    state, regional, or lunar-calendar variations (especially for India and UAE).<br>
+    Always verify with your local HR team for final compliance guidance.
+  </div>
+
+</div>
+
+<script>
+// ─── Public holiday data ────────────────────────────────────────────────────
+// All dates are national/federal working-day public holidays.
+// Islamic calendar dates (UAE, IN) are approximate.
+const HOLIDAYS = {
+  US: {
+    2024: ['2024-01-01','2024-01-15','2024-02-19','2024-05-27','2024-06-19',
+           '2024-07-04','2024-09-02','2024-10-14','2024-11-11','2024-11-28','2024-12-25'],
+    2025: ['2025-01-01','2025-01-20','2025-02-17','2025-05-26','2025-06-19',
+           '2025-07-04','2025-09-01','2025-10-13','2025-11-11','2025-11-27','2025-12-25'],
+    2026: ['2026-01-01','2026-01-19','2026-02-16','2026-05-25','2026-06-19',
+           '2026-07-03','2026-09-07','2026-10-12','2026-11-11','2026-11-26','2026-12-25']
+  },
+  CZ: {
+    2024: ['2024-01-01','2024-03-29','2024-04-01','2024-05-01','2024-05-08',
+           '2024-07-05','2024-07-06','2024-09-28','2024-10-28','2024-11-17',
+           '2024-12-24','2024-12-25','2024-12-26'],
+    2025: ['2025-01-01','2025-04-18','2025-04-21','2025-05-01','2025-05-08',
+           '2025-07-05','2025-07-06','2025-09-28','2025-10-28','2025-11-17',
+           '2025-12-24','2025-12-25','2025-12-26'],
+    2026: ['2026-01-01','2026-04-03','2026-04-06','2026-05-01','2026-05-08',
+           '2026-07-05','2026-07-06','2026-09-28','2026-10-28','2026-11-17',
+           '2026-12-24','2026-12-25','2026-12-26']
+  },
+  ES: {
+    // Spain: New Year, Epiphany, Holy Thursday, Good Friday, Labour Day,
+    // Assumption, National Day, All Saints, Constitution, Immaculate Conception, Christmas
+    2024: ['2024-01-01','2024-01-06','2024-03-28','2024-03-29','2024-05-01',
+           '2024-08-15','2024-10-12','2024-11-01','2024-12-06','2024-12-08','2024-12-25'],
+    2025: ['2025-01-01','2025-01-06','2025-04-17','2025-04-18','2025-05-01',
+           '2025-08-15','2025-10-12','2025-11-01','2025-12-06','2025-12-08','2025-12-25'],
+    2026: ['2026-01-01','2026-01-06','2026-04-02','2026-04-03','2026-05-01',
+           '2026-08-15','2026-10-12','2026-11-01','2026-12-06','2026-12-08','2026-12-25']
+  },
+  DE: {
+    // Germany: federal holidays only
+    // New Year, Good Friday, Easter Monday, Labour Day, Ascension,
+    // Whit Monday, German Unity Day, Christmas (x2)
+    2024: ['2024-01-01','2024-03-29','2024-04-01','2024-05-01',
+           '2024-05-09','2024-05-20','2024-10-03','2024-12-25','2024-12-26'],
+    2025: ['2025-01-01','2025-04-18','2025-04-21','2025-05-01',
+           '2025-05-29','2025-06-09','2025-10-03','2025-12-25','2025-12-26'],
+    2026: ['2026-01-01','2026-04-03','2026-04-06','2026-05-01',
+           '2026-05-14','2026-05-25','2026-10-03','2026-12-25','2026-12-26']
+  },
+  PL: {
+    // Poland: New Year, Epiphany, Easter, Easter Monday, Labour Day,
+    // Constitution Day, Pentecost, Corpus Christi, Assumption,
+    // All Saints, Independence Day, Christmas (x2)
+    2024: ['2024-01-01','2024-01-06','2024-03-31','2024-04-01','2024-05-01',
+           '2024-05-03','2024-05-19','2024-05-30','2024-08-15',
+           '2024-11-01','2024-11-11','2024-12-25','2024-12-26'],
+    2025: ['2025-01-01','2025-01-06','2025-04-20','2025-04-21','2025-05-01',
+           '2025-05-03','2025-06-08','2025-06-19','2025-08-15',
+           '2025-11-01','2025-11-11','2025-12-25','2025-12-26'],
+    2026: ['2026-01-01','2026-01-06','2026-04-05','2026-04-06','2026-05-01',
+           '2026-05-03','2026-05-24','2026-06-04','2026-08-15',
+           '2026-11-01','2026-11-11','2026-12-25','2026-12-26']
+  },
+  FR: {
+    // France: New Year, Easter Monday, Labour Day, Victory in Europe,
+    // Ascension, Whit Monday, Bastille Day, Assumption,
+    // All Saints, Armistice, Christmas
+    2024: ['2024-01-01','2024-04-01','2024-05-01','2024-05-08',
+           '2024-05-09','2024-05-20','2024-07-14','2024-08-15',
+           '2024-11-01','2024-11-11','2024-12-25'],
+    2025: ['2025-01-01','2025-04-21','2025-05-01','2025-05-08',
+           '2025-05-29','2025-06-09','2025-07-14','2025-08-15',
+           '2025-11-01','2025-11-11','2025-12-25'],
+    2026: ['2026-01-01','2026-04-06','2026-05-01','2026-05-08',
+           '2026-05-14','2026-05-25','2026-07-14','2026-08-15',
+           '2026-11-01','2026-11-11','2026-12-25']
+  },
+  AU: {
+    // Australia: national public holidays (excludes state-only days)
+    // New Year, Australia Day, Good Friday, Easter Monday, ANZAC Day,
+    // King's Birthday (2nd Mon June - most states), Christmas, Boxing Day
+    2024: ['2024-01-01','2024-01-26','2024-03-29','2024-04-01',
+           '2024-04-25','2024-06-10','2024-12-25','2024-12-26'],
+    2025: ['2025-01-01','2025-01-27','2025-04-18','2025-04-21',
+           '2025-04-25','2025-06-09','2025-12-25','2025-12-26'],
+    2026: ['2026-01-01','2026-01-26','2026-04-03','2026-04-06',
+           '2026-04-27','2026-06-08','2026-12-25','2026-12-26']
+    // Note: AU Jan 27 2025 = Australia Day observed (Jan 26 = Sunday)
+    // Note: AU Apr 27 2026 = ANZAC Day observed (Apr 25 = Saturday)
+    // Note: King's Birthday varies by state; QLD = last Mon Oct, VIC = 2nd Mon Nov, WA = 4th Mon Sep
+  },
+  IN: {
+    // India: 3 national holidays + widely observed national days
+    // Republic Day, Ambedkar Jayanti, Good Friday,
+    // Independence Day, Gandhi Jayanti, Christmas
+    2024: ['2024-01-26','2024-04-14','2024-03-29','2024-08-15','2024-10-02','2024-12-25'],
+    2025: ['2025-01-26','2025-04-14','2025-04-18','2025-08-15','2025-10-02','2025-12-25'],
+    2026: ['2026-01-26','2026-04-03','2026-04-14','2026-08-15','2026-10-02','2026-12-25']
+    // Note: India has many additional regional, state-level, and lunar-calendar
+    // holidays not listed here. Results for India are indicative only.
+  },
+  CA: {
+    // Canada: federal statutory holidays
+    // New Year, Family Day (most provinces, 3rd Mon Feb), Good Friday,
+    // Victoria Day (last Mon before May 25), Canada Day, Civic Holiday (1st Mon Aug, optional),
+    // Labour Day, National Day for Truth & Reconciliation (Sep 30),
+    // Thanksgiving (2nd Mon Oct), Remembrance Day, Christmas, Boxing Day
+    2024: ['2024-01-01','2024-02-19','2024-03-29','2024-05-20','2024-07-01',
+           '2024-08-05','2024-09-02','2024-09-30','2024-10-14','2024-11-11',
+           '2024-12-25','2024-12-26'],
+    2025: ['2025-01-01','2025-02-17','2025-04-18','2025-05-19','2025-07-01',
+           '2025-08-04','2025-09-01','2025-09-30','2025-10-13','2025-11-11',
+           '2025-12-25','2025-12-26'],
+    2026: ['2026-01-01','2026-02-16','2026-04-03','2026-05-18','2026-07-01',
+           '2026-08-03','2026-09-07','2026-09-30','2026-10-12','2026-11-11',
+           '2026-12-25','2026-12-26']
+  },
+  UAE: {
+    // UAE: Mon-Fri work week (since Jan 2022)
+    // New Year, Eid Al Fitr (3 days), Eid Al Adha (3 days),
+    // Islamic New Year, Prophet's Birthday, Commemoration Day (Nov 30),
+    // National Day (Dec 2-3)
+    // Islamic dates are APPROXIMATE — subject to moon sighting.
+    2024: ['2024-01-01',
+           '2024-04-09','2024-04-10','2024-04-11',          // Eid Al Fitr
+           '2024-06-16','2024-06-17','2024-06-18',          // Eid Al Adha
+           '2024-07-08',                                     // Islamic New Year
+           '2024-09-15',                                     // Prophet's Birthday
+           '2024-11-15',                                     // Commemoration Day (approx)
+           '2024-12-02','2024-12-03'],                       // National Day
+    2025: ['2025-01-01',
+           '2025-03-30','2025-03-31','2025-04-01',          // Eid Al Fitr
+           '2025-06-06','2025-06-07','2025-06-08',          // Eid Al Adha
+           '2025-06-26',                                     // Islamic New Year
+           '2025-09-04',                                     // Prophet's Birthday
+           '2025-11-30',                                     // Commemoration Day
+           '2025-12-02','2025-12-03'],                       // National Day
+    2026: ['2026-01-01',
+           '2026-03-19','2026-03-20','2026-03-21',          // Eid Al Fitr
+           '2026-05-26','2026-05-27','2026-05-28',          // Eid Al Adha
+           '2026-06-16',                                     // Islamic New Year
+           '2026-08-25',                                     // Prophet's Birthday
+           '2026-11-19',                                     // Commemoration Day (approx)
+           '2026-12-02','2026-12-03']                        // National Day
+  }
+};
+
+// ─── Month names ────────────────────────────────────────────────────────────
+const MONTH_NAMES = [
+  'January','February','March','April','May','June',
+  'July','August','September','October','November','December'
+];
+
+// ─── Populate month selector ────────────────────────────────────────────────
+function populateMonths() {
+  const sel = document.getElementById('month');
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth(); // 0-indexed
+
+  [2024, 2025, 2026].forEach(year => {
+    MONTH_NAMES.forEach((name, idx) => {
+      const opt = document.createElement('option');
+      opt.value = `${year}-${idx}`;
+      opt.textContent = `${name} ${year}`;
+      if (year === currentYear && idx === currentMonth) {
+        opt.selected = true;
+      }
+      sel.appendChild(opt);
+    });
+  });
+}
+
+// ─── Count weekdays in a given month ───────────────────────────────────────
+function countWeekdays(year, month) {
+  const days = new Date(year, month + 1, 0).getDate();
+  let count = 0;
+  for (let d = 1; d <= days; d++) {
+    const dow = new Date(year, month, d).getDay();
+    if (dow !== 0 && dow !== 6) count++;
+  }
+  return count;
+}
+
+// ─── Count holidays that fall on weekdays in a given month ─────────────────
+function countHolidaysInMonth(country, year, month) {
+  const list = (HOLIDAYS[country] && HOLIDAYS[country][year]) || [];
+  const prefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
+  return list.filter(h => {
+    if (!h.startsWith(prefix)) return false;
+    const dow = new Date(h + 'T00:00:00').getDay();
+    return dow !== 0 && dow !== 6;
+  }).length;
+}
+
+// ─── Format a number: show .5 but not .0 ───────────────────────────────────
+function fmt(n) {
+  return n % 1 === 0 ? String(n) : n.toFixed(1);
+}
+
+// ─── Main calculation ───────────────────────────────────────────────────────
+function calculate() {
+  const country = document.getElementById('country').value;
+  const monthVal = document.getElementById('month').value;
+  const timeOff = Math.max(0, parseFloat(document.getElementById('timeoff').value) || 0);
+
+  const resultCard = document.getElementById('result');
+  const emptyState = document.getElementById('empty-state');
+
+  if (!country || !monthVal) {
+    resultCard.classList.remove('visible');
+    emptyState.classList.add('visible');
+    return;
+  }
+
+  emptyState.classList.remove('visible');
+
+  const [year, month] = monthVal.split('-').map(Number);
+
+  const weekdays  = countWeekdays(year, month);
+  const holidays  = countHolidaysInMonth(country, year, month);
+  const workDays  = weekdays - holidays;
+  const effective = Math.max(0, workDays - timeOff);
+
+  // Formula: (effective / 5) × 3, capped at 12
+  const raw = (effective / 5) * 3;
+  // Round to 4 decimal places to avoid floating-point noise, then ceiling
+  const rawClean = Math.round(raw * 10000) / 10000;
+  const mandate  = Math.min(12, Math.ceil(rawClean));
+
+  // Fill in breakdown
+  document.getElementById('res-working-days').textContent  = workDays;
+  document.getElementById('res-holidays').textContent      = holidays;
+  document.getElementById('res-timeoff').textContent       = fmt(timeOff) + (timeOff === 1 ? ' day' : ' days');
+  document.getElementById('res-effective').textContent     = fmt(effective) + ' days';
+  document.getElementById('res-days').textContent          = mandate;
+  document.getElementById('res-unit').textContent          = mandate === 1 ? 'day' : 'days';
+
+  let formulaResult = `${fmt(effective)} ÷ 5 × 3 = ${rawClean.toFixed(2)}`;
+  if (rawClean > 12) formulaResult += ' → capped at 12';
+  document.getElementById('res-formula-result').textContent = mandate;
+  document.getElementById('res-formula-text').textContent   = formulaResult;
+
+  resultCard.classList.add('visible');
+}
+
+// ─── Init ───────────────────────────────────────────────────────────────────
+populateMonths();
+calculate();
+</script>
+</body>
+</html>
